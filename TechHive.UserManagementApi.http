@@ -1,0 +1,84 @@
+@TechHive.UserManagementApi_HostAddress = http://localhost:5252
+@ApiToken = techhive-dev-token-2026
+
+### TEST 1: Health Check - No Token Required
+GET {{TechHive.UserManagementApi_HostAddress}}/api/health
+Accept: application/json
+
+### TEST 2: GET Users - Valid Token
+GET {{TechHive.UserManagementApi_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
+
+### TEST 3: GET Users - Missing Token
+GET {{TechHive.UserManagementApi_HostAddress}}/api/users
+Accept: application/json
+
+### TEST 4: GET Users - Invalid Token
+GET {{TechHive.UserManagementApi_HostAddress}}/api/users
+Authorization: Bearer invalid-token
+Accept: application/json
+
+### TEST 5: Create User - Valid Token
+POST {{TechHive.UserManagementApi_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@techhive.com",
+  "department": "IT"
+}
+
+### TEST 6: Create User - Missing Token
+POST {{TechHive.UserManagementApi_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane.doe@techhive.com",
+  "department": "HR"
+}
+
+### TEST 7: Retrieve User By ID
+GET {{TechHive.UserManagementApi_HostAddress}}/api/users/1
+Authorization: Bearer {{ApiToken}}
+Accept: application/json
+
+### TEST 8: Update User
+PUT {{TechHive.UserManagementApi_HostAddress}}/api/users/1
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@techhive.com",
+  "department": "HR"
+}
+
+### TEST 9: Delete User
+DELETE {{TechHive.UserManagementApi_HostAddress}}/api/users/1
+Authorization: Bearer {{ApiToken}}
+
+### TEST 10: Invalid User ID
+GET {{TechHive.UserManagementApi_HostAddress}}/api/users/-1
+Authorization: Bearer {{ApiToken}}
+
+### TEST 11: Nonexistent User
+GET {{TechHive.UserManagementApi_HostAddress}}/api/users/999
+Authorization: Bearer {{ApiToken}}
+
+### TEST 12: Invalid Email
+POST {{TechHive.UserManagementApi_HostAddress}}/api/users
+Authorization: Bearer {{ApiToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "invalid-email",
+  "department": "HR"
+}
